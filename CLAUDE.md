@@ -1,0 +1,1 @@
+/Users/uliavisnevska/Desktop/shopify/Education/education/AGENTS.md
