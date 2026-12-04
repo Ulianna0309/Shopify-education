@@ -34,13 +34,59 @@ git clone git@github.com:Shopify/skeleton-theme.git
 shopify theme init
 ```
 
-### Preview
+### Запуск
 
-Preview this theme using Shopify CLI:
+Один раз после клонирования установи зависимости (Node.js 20+):
 
 ```bash
-shopify theme dev
+npm install
 ```
+
+Каждый раз для работы запускай:
+
+```bash
+npm run dev
+```
+
+Эта команда параллельно запускает:
+
+- **Vite** — следит за `src/scss/` и при сохранении пересобирает CSS в `assets/`;
+- **Shopify CLI** (`shopify theme dev --theme-editor-sync`) — превью на http://127.0.0.1:9292 и синхронизация с редактором темы.
+
+Остановить — `Ctrl+C`. Не запускай `shopify theme dev` отдельно: без Vite стили не будут собираться.
+
+| Команда | Что делает |
+| --- | --- |
+| `npm run dev` | Vite в режиме наблюдения + `shopify theme dev` |
+| `npm run build` | Минифицированная сборка CSS (перед коммитом и `shopify theme push`) |
+| `npm run watch` | Только Vite в режиме наблюдения, без Shopify CLI |
+
+## Стили: Vite + SCSS
+
+Исходники стилей лежат в `src/scss/`, Vite собирает их в `assets/`. Каждый компонент и секция — отдельный CSS-файл, который подключается только там, где нужен.
+
+```
+src/scss/
+  core/          _variables.scss, _mixins.scss — переменные и миксины
+  base/          _normalize.scss — базовые стили
+  main.scss      → assets/main.css (общие стили, подключён в layout/theme.liquid)
+  components/    button.scss → assets/component-button.css
+  sections/      hero-banner.scss → assets/section-hero-banner.css
+```
+
+- Файлы с `_` в начале — партиалы: отдельно не собираются, подключаются через `@use`:
+  ```scss
+  @use '../core/variables' as *;
+  @use '../core/mixins' as *;
+  ```
+- Новые файлы в `components/` и `sections/` подхватываются автоматически — перезапусти `npm run dev`.
+- В Liquid подключай собранный `.css`:
+  ```liquid
+  {{ 'section-hero-banner.css' | asset_url | stylesheet_tag }}
+  ```
+- Не редактируй собранные файлы в `assets/` (`main.css`, `component-*.css`, `section-*.css`) — Vite их перезапишет.
+- Собранные CSS коммитятся в git: Shopify сам ничего не собирает.
+- Вложенность, префиксы и поддержка браузеров — через Lightning CSS по списку `browserslist` в `package.json`.
 
 ## Theme architecture
 

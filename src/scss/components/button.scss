@@ -1,0 +1,13 @@
+// → assets/component-button.css
+@use '../core/variables' as *;
+
+.button {
+  display: inline-flex;
+  padding: 0.75rem 1.5rem;
+  border-radius: $radius;
+  user-select: none;
+
+  &:hover {
+    opacity: 0.85;
+  }
+}

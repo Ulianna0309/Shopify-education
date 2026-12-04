@@ -1,0 +1,29 @@
+// → assets/section-hero-banner.css (подключён в sections/hero-banner.liquid)
+@use '../core/variables' as *;
+@use '../core/mixins' as *;
+
+.hero {
+  display: grid;
+  place-items: center;
+  gap: $gap;
+  padding: 2rem 1rem;
+  text-align: center;
+  background-color: yellowgreen;
+
+  @include md {
+    padding: 4rem 1.5rem;
+  }
+
+  h2 {
+    margin: 0;
+  }
+
+  .btn {
+    display: inline-flex;
+    padding: 0.75rem 1.5rem;
+    border: 1px solid currentColor;
+    border-radius: $radius;
+    text-decoration: none;
+    color: inherit;
+  }
+}

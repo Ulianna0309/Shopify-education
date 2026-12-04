@@ -1,0 +1,22 @@
+{{ 'section-hero-banner.css' | asset_url | stylesheet_tag }}
+
+<div class="hero">
+    <h2>{{ section.settings.heading }}</h2>
+    <p>{{ section.settings.text }}</p>
+    {% if section.settings.button_label != blank %}
+      <a class="btn" href="{{ section.settings.button_link }}">{{ section.settings.button_label }}</a>
+    {% endif %}
+</div>
+  
+{% schema %}
+  {
+    "name": "Hero banner",
+    "settings": [
+      { "type": "text", "id": "heading", "label": "Заголовок", "default": "Привет!" },
+      { "type": "textarea", "id": "text", "label": "Текст" },
+      { "type": "text", "id": "button_label", "label": "Текст кнопки" },
+      { "type": "url", "id": "button_link", "label": "Ссылка кнопки" }
+    ],
+    "presets": [{ "name": "Hero banner" }]
+  }
+{% endschema %}

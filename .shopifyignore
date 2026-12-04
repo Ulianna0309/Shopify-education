@@ -11,3 +11,10 @@
 #
 # Ignore templates and sections with a regular expression:
 #   /(templates|sections)/.*\.json/
+
+# Build tooling (Vite)
+src/*
+node_modules/*
+package.json
+package-lock.json
+vite.config.js

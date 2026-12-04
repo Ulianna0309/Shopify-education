@@ -1,0 +1,23 @@
+{
+  "name": "education-theme",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "predev": "lsof -ti :9292 | xargs kill -9 2>/dev/null || true",
+    "dev": "concurrently -k -n vite,shopify -c cyan,green \"npm:watch\" \"shopify theme dev --theme-editor-sync --reconciliation-strategy keep-local\"",
+    "watch": "vite build --watch --mode development",
+    "build": "vite build"
+  },
+  "browserslist": [
+    "> 0.5%",
+    "last 2 versions",
+    "not dead"
+  ],
+  "devDependencies": {
+    "browserslist": "^4.29.6",
+    "concurrently": "^10.1.0",
+    "lightningcss": "^1.33.0",
+    "sass-embedded": "^1.108.2",
+    "vite": "^8.4.1"
+  }
+}

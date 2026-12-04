@@ -9,12 +9,23 @@
  */
 {
   "sections": {
+    "hero_banner_gbiRgj": {
+      "type": "hero-banner",
+      "name": "Hero banner",
+      "settings": {
+        "heading": "Привет!",
+        "text": "Ваш аккаунт Shopify ulianna0309@gmail.com переведен на вход по ключу доступа. Используйте ключ доступа, чтобы безопасно авторизоваться с помощью отпечатка пальца, распознавания лица или блокировки экрана — пароль больше не нужен.",
+        "button_label": "нажать",
+        "button_link": "shopify://collections/automated-collection"
+      }
+    },
     "main": {
       "type": "hello-world",
       "settings": {}
     }
   },
   "order": [
+    "hero_banner_gbiRgj",
     "main"
   ]
 }
