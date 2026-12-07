@@ -4458,7 +4458,7 @@ if (!customElements.get("banner-slider")) {
 					nextEl: controls?.querySelector("[data-slide-next]")
 				},
 				pagination: {
-					el: controls?.querySelector(".banner-slider__dots"),
+					el: controls?.querySelector("[data-banner-slider-dots]"),
 					clickable: true,
 					bulletElement: "button",
 					bulletClass: "banner-slider__dot",
@@ -4470,27 +4470,12 @@ if (!customElements.get("banner-slider")) {
 					paginationBulletMessage: `${labelSlide} {{index}} ${labelOf} ${slidesCount}`
 				}
 			});
-			this.setupAutoplayButton(controls?.querySelector("[data-slide-autoplay]"), autoplayOn);
 			this.setupThemeEditor();
 		}
 		disconnectedCallback() {
 			this.abort?.abort();
 			this.swiper?.destroy(true, true);
 			this.swiper = null;
-		}
-		setupAutoplayButton(button, autoplayOn) {
-			if (!button) return;
-			if (!autoplayOn) {
-				button.hidden = true;
-				return;
-			}
-			button.addEventListener("click", () => {
-				const paused = !button.classList.contains("is-paused");
-				button.classList.toggle("is-paused", paused);
-				button.setAttribute("aria-label", paused ? button.dataset.labelPlay : button.dataset.labelPause);
-				if (paused) this.swiper.autoplay.stop();
-				else this.swiper.autoplay.start();
-			});
 		}
 		setupThemeEditor() {
 			if (!window.Shopify?.designMode) return;

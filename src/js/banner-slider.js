@@ -24,9 +24,8 @@ if (!customElements.get('banner-slider')) {
         effect: 'fade',
         fadeEffect: { crossFade: true },
         speed: reducedMotion ? 0 : 1000,
-        rewind: true, // после последнего слайда — снова первый
+        rewind: true,
         keyboard: { enabled: true, onlyInViewport: true },
-        // свайп ловим по всему баннеру, а не только по картинке (поверх неё лежит текст)
         touchEventsTarget: 'container',
         autoplay: autoplayOn
           ? {
@@ -40,7 +39,7 @@ if (!customElements.get('banner-slider')) {
           nextEl: controls?.querySelector('[data-slide-next]'),
         },
         pagination: {
-          el: controls?.querySelector('.banner-slider__dots'),
+          el: controls?.querySelector('[data-banner-slider-dots]'),
           clickable: true,
           bulletElement: 'button',
           bulletClass: 'banner-slider__dot',
@@ -53,7 +52,6 @@ if (!customElements.get('banner-slider')) {
         },
       });
 
-      this.setupAutoplayButton(controls?.querySelector('[data-slide-autoplay]'), autoplayOn);
       this.setupThemeEditor();
     }
 
@@ -63,22 +61,6 @@ if (!customElements.get('banner-slider')) {
       this.swiper = null;
     }
 
-    setupAutoplayButton(button, autoplayOn) {
-      if (!button) return;
-      if (!autoplayOn) {
-        button.hidden = true;
-        return;
-      }
-      button.addEventListener('click', () => {
-        const paused = !button.classList.contains('is-paused');
-        button.classList.toggle('is-paused', paused);
-        button.setAttribute('aria-label', paused ? button.dataset.labelPlay : button.dataset.labelPause);
-        if (paused) this.swiper.autoplay.stop();
-        else this.swiper.autoplay.start();
-      });
-    }
-
-    // Редактор темы: выбрали блок «Слайд» — показываем его и останавливаем автопрокрутку
     setupThemeEditor() {
       if (!window.Shopify?.designMode) return;
       const blockIds = (this.dataset.blockIds || '').split(',');

@@ -84,6 +84,7 @@
   {%- if use_slider -%}
     <banner-slider
       class="banner__media media banner-slider{% if section.settings.image_behavior == 'ambient' %} banner-slider--ambient{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
+      data-banner-slider
       data-autoplay="{{ section.settings.slider_autoplay }}"
       data-speed="{{ section.settings.slider_speed | times: 1000 }}"
       data-block-ids="{{ slides | map: 'id' | join: ',' }}"
@@ -120,7 +121,8 @@
                     sizes: full_width,
                     widths: widths,
                     loading: slide_loading,
-                    fetchpriority: slide_priority
+                    fetchpriority: slide_priority,
+                    class: 'banner-slider__image'
                 }}
               {%- else -%}
                 {{ 'hero-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
@@ -251,7 +253,7 @@
       >
         <span class="svg-wrapper">{{- 'icon-caret.svg' | inline_asset_content -}}</span>
       </button>
-      <div class="banner-slider__dots"></div>
+      <div class="banner-slider__dots" data-banner-slider-dots></div>
       <button
         type="button"
         class="banner-slider__button banner-slider__button--next"
@@ -260,19 +262,6 @@
       >
         <span class="svg-wrapper">{{- 'icon-caret.svg' | inline_asset_content -}}</span>
       </button>
-      {%- if section.settings.slider_autoplay -%}
-        <button
-          type="button"
-          class="banner-slider__button banner-slider__button--autoplay"
-          data-slide-autoplay
-          aria-label="{{ 'sections.slideshow.pause_slideshow' | t }}"
-          data-label-pause="{{ 'sections.slideshow.pause_slideshow' | t }}"
-          data-label-play="{{ 'sections.slideshow.play_slideshow' | t }}"
-        >
-          <span class="svg-wrapper banner-slider__icon-pause">{{- 'icon-pause.svg' | inline_asset_content -}}</span>
-          <span class="svg-wrapper banner-slider__icon-play">{{- 'icon-play.svg' | inline_asset_content -}}</span>
-        </button>
-      {%- endif -%}
     </div>
   {%- endif -%}
 </div>

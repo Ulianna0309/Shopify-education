@@ -1,0 +1,73 @@
+@use "sass:math";
+@use "sass:meta";
+
+@function strip-unit($number) {
+    @if meta.type-of($number)=='number' and not math.is-unitless($number) {
+        @return math.div($number, ($number * 0 + 1));
+    }
+
+    @return $number;
+}
+
+@function to-rem($pxValue) {
+    @return calc(#{strip-unit($pxValue)}rem / var(--fz-base));
+}
+
+@function adaptive-value($min, $max: $min, $min-width-param: 375, $max-width-param: 1920) {
+    // Ensure units
+    $min-px: $min;
+    @if math.is-unitless($min) {
+        $min-px: $min * 1px;
+    }
+
+    $max-px: $max;
+    @if math.is-unitless($max) {
+        $max-px: $max * 1px;
+    }
+
+    $min-width-px: $min-width-param;
+    @if math.is-unitless($min-width-param) {
+        $min-width-px: $min-width-param * 1px;
+    }
+
+    $max-width-px: $max-width-param;
+    @if math.is-unitless($max-width-param) {
+        $max-width-px: $max-width-param * 1px;
+    }
+
+    // Avoid zero values to prevent division issues
+    @if ($min-px == 0) {
+        $min-px: 0.000001px;
+    }
+    @if ($max-px == 0) {
+        $max-px: 0.000001px;
+    }
+
+    // If equal — return fixed rem
+    @if $min-px == $max-px {
+        @return math.div($min-px, 16px) * 1rem;
+    }
+
+    // Convert to rem
+    $min-rem: math.div($min-px, 16px) * 1rem;
+    $max-rem: math.div($max-px, 16px) * 1rem;
+
+    // Compute range
+    $range: $max-width-px - $min-width-px;
+
+    // Prevent division by zero
+    @if $range == 0 {
+        @return $min-rem;
+    }
+
+    // Calculate slope (delta per viewport)
+    $slope: math.div(($max-px - $min-px), $range);
+    $fluid-value: calc(#{$min-rem} + #{$slope * 100} * (100vw - #{$min-width-px}) / 100);
+
+    // Build clamp() with proper min/max order
+    @if ($min-px < $max-px) {
+        @return clamp(#{$min-rem}, #{$fluid-value}, #{$max-rem});
+    } @else {
+        @return clamp(#{$max-rem}, #{$fluid-value}, #{$min-rem});
+    }
+}

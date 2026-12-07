@@ -1,0 +1,34 @@
+// @forward — чтобы файлы, которые подключают этот, получили миксин media() из include-media
+@forward "../base/include-media";
+@use "../base/include-media";
+
+    // Media Queries
+$screen-min:              360px !default;
+
+$desktop-hover:           1024px;
+$desktop-animation:       1024px;
+
+$screen-xs:               480px !default;
+$screen-ph:               600px !default;
+$screen-sm:               768px !default;
+$screen-md:               1024px !default;
+$screen-lg:               1280px !default;
+$screen-xl:               1440px;
+$screen-fonts-transition: 1600px;
+$screen-xxl:              1920px;
+$screen-xxxl:             2100px;
+
+// Media queries breakpoints
+include-media.$breakpoints: (
+    'phone': $screen-xs,
+    'phablet': $screen-ph,
+    'tablet': $screen-sm,
+    'desktop': $screen-md,
+    'widescreen': $screen-lg,
+    'largescreen': $screen-xl,
+    'hugescreen': $screen-fonts-transition,
+    'hdscreen' : $screen-xxl,
+    '2kscreen' : $screen-xxxl,
+    'desktop-anim': $desktop-animation,
+    'desktop-hover': $desktop-hover
+);
