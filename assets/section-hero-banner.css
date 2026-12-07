@@ -1,1 +1,27 @@
-.hero{text-align:center;background-color:#9acd32;place-items:center;gap:1rem;padding:2rem 1rem;display:grid}@media (width>=750px){.hero{padding:4rem 1.5rem}}.hero h2{margin:0}.hero .btn{color:inherit;border:1px solid;border-radius:4px;padding:.75rem 1.5rem;text-decoration:none;display:inline-flex}
+.hero {
+  text-align: center;
+  background-color: #9acd32;
+  place-items: center;
+  gap: 1rem;
+  padding: 2rem 1rem;
+  display: grid;
+}
+
+@media (width >= 750px) {
+  .hero {
+    padding: 4rem 1.5rem;
+  }
+}
+
+.hero h2 {
+  margin: 0;
+}
+
+.hero .btn {
+  color: inherit;
+  border: 1px solid;
+  border-radius: 4px;
+  padding: .75rem 1.5rem;
+  text-decoration: none;
+  display: inline-flex;
+}
