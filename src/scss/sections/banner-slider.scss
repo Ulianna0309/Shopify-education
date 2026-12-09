@@ -1,4 +1,7 @@
-// → assets/section-banner-slider.css — внешний вид слайдера (стили самого Swiper собираются из src/js/banner-slider.js)
+// → assets/section-banner-slider.css — стили Swiper + внешний вид слайдера
+@use "swiper/css";
+@use "swiper/css/effect-fade";
+@use "swiper/css/a11y";
 @use "../core/mixins" as *;
 @use "../core/variables" as *;
 @use "../core/functions" as *;
@@ -77,5 +80,30 @@
 
   &.is-active::after {
     background-color: var(--color-white);
+  }
+}
+
+@mixin ratio-spacer {
+  padding-bottom: var(--banner-ratio-percent);
+  content: '';
+  display: block;
+}
+
+.banner {
+  &::after {
+    opacity: var(--banner-overlay-opacity, 0);
+  }
+
+  &--adapt {
+    &::before,
+    .banner__media::before {
+      @include ratio-spacer;
+    }
+
+    &:not(.banner--mobile-bottom) .banner__content::before {
+      @include media('<750px') {
+        @include ratio-spacer;
+      }
+    }
   }
 }
