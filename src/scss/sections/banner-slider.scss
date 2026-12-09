@@ -24,7 +24,9 @@
     }
   }
 
-  &::after {
+  // .banner--slider.banner — сильнее, чем .banner::after { opacity: 0 } из Dawn:
+  // section-image-banner.css может подключиться ещё раз ниже (обычный Image banner на той же странице)
+  &.banner::after {
     opacity: var(--banner-overlay-opacity, 0);
   }
 
@@ -72,6 +74,36 @@
   background-color: color-mix(in srgb, var(--color-black) 35%, transparent);
   color: var(--color-white);
   transform: translateX(-50%);
+}
+
+// Мобильный «текст под картинкой»: баннер — колонка «картинка, потом текст»,
+// поэтому панель ставим к низу картинки, а не всего баннера.
+// margin-top в процентах считается от ширины — так работает и высота «Adapt» (пропорции слайда).
+.banner--slider.banner--mobile-bottom {
+  @include media('<750px') {
+    &.banner--small {
+      --slider-controls-top: 28rem;
+    }
+
+    &.banner--medium {
+      --slider-controls-top: 34rem;
+    }
+
+    &.banner--large {
+      --slider-controls-top: 39rem;
+    }
+
+    &.banner--adapt {
+      --slider-controls-top: var(--banner-ratio-percent);
+    }
+
+    .banner-slider__controls {
+      top: 0;
+      bottom: auto;
+      margin-top: var(--slider-controls-top);
+      transform: translate(-50%, calc(-100% - #{to-rem(20)}));
+    }
+  }
 }
 
 .banner-slider__button {
