@@ -37,6 +37,13 @@
             "heading_size": "h0"
           }
         },
+        "text_MHtxbM": {
+          "type": "text",
+          "settings": {
+            "text": "Give customers details about the banner image(s) or content on the template.&nbsp;",
+            "text_style": "body"
+          }
+        },
         "button": {
           "type": "buttons",
           "settings": {
@@ -54,6 +61,7 @@
         "slide_HN8f8n",
         "slide_Th7cH8",
         "heading",
+        "text_MHtxbM",
         "button"
       ],
       "settings": {
