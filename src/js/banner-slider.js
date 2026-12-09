@@ -4,6 +4,7 @@
 // классы в разметке остаются для стилей (и для Swiper: swiper-wrapper / swiper-slide).
 import Swiper from 'swiper';
 import { A11y, Autoplay, EffectFade, Keyboard, Navigation, Pagination } from 'swiper/modules';
+import DisplacementEffect from './components/_displacement-effect.js';
 
 const toNumber = (value, fallback) => {
   const number = Number(value);
@@ -20,6 +21,8 @@ class BannerSlider {
     prev: '[data-banner-slider-prev]',
     next: '[data-banner-slider-next]',
     dots: '[data-banner-slider-dots]',
+    canvas: '[data-banner-slider-canvas]',
+    image: 'img',
   };
 
   static defaults = {
@@ -28,6 +31,9 @@ class BannerSlider {
     transitionSpeed: 1000, 
     dotClass: 'banner-slider__dot',
     dotActiveClass: 'is-active',
+    effect: 'fade',
+    intensity: 0.1,
+    displacementSrc: '',
     labels: {
       prev: 'Previous slide',
       next: 'Next slide',
@@ -46,6 +52,9 @@ class BannerSlider {
       transitionSpeed: toNumber(dataset.transitionSpeed, defaults.transitionSpeed),
       dotClass: dataset.dotClass || defaults.dotClass,
       dotActiveClass: dataset.dotActiveClass || defaults.dotActiveClass,
+      effect: dataset.effect || defaults.effect,
+      intensity: toNumber(dataset.intensity, defaults.intensity),
+      displacementSrc: dataset.displacementSrc || defaults.displacementSrc,
       blockIds: dataset.blockIds ? dataset.blockIds.split(',') : [],
       labels: {
         prev: dataset.labelPrev || defaults.labels.prev,
@@ -63,6 +72,7 @@ class BannerSlider {
     return {
       container: this.el.querySelector(selectors.container),
       slides: this.el.querySelectorAll(selectors.slide),
+      canvas: this.el.querySelector(selectors.canvas),
       prev: controls?.querySelector(selectors.prev) ?? null,
       next: controls?.querySelector(selectors.next) ?? null,
       dots: controls?.querySelector(selectors.dots) ?? null,
@@ -100,10 +110,65 @@ class BannerSlider {
 
     this.swiper = new Swiper(container, this.getSwiperOptions());
     this.setupThemeEditor();
+    this.setupEffect();
+  }
+
+  /** WebGL-эффект поверх слайдов: Swiper переключает слайды мгновенно, переход рисует canvas */
+  async setupEffect() {
+    const { canvas, slides } = this.elements;
+    const { effect, intensity, transitionSpeed, displacementSrc } = this.options;
+    if (effect !== 'distortion' || !canvas || this.reducedMotion) return;
+
+    const images = [...slides].map((slide) => slide.querySelector(BannerSlider.selectors.image));
+    if (images.some((image) => !image)) return; // слайд без картинки (плейсхолдер) — оставляем fade
+
+    const displacement = new DisplacementEffect(canvas, {
+      intensity,
+      duration: transitionSpeed,
+      displacementSrc,
+    });
+    const ready = await displacement.init(images, this.swiper.realIndex);
+
+    // Не вышло (нет WebGL, картинка без CORS) или слайдер уже уничтожен — остаётся обычный fade
+    if (!ready || !this.swiper) {
+      displacement.destroy();
+      return;
+    }
+
+    this.effect = displacement;
+    displacement.jumpTo(this.swiper.realIndex);
+    this.swiper.params.speed = 0;
+    this.swiper.on('slideChange', () => displacement.transitionTo(this.swiper.realIndex));
+    this.setupEffectDrag();
+    this.el.setAttribute('data-effect-ready', '');
+  }
+
+  /** Драг Swiper ведёт искажение за пальцем/мышью; решение «листать или нет» принимает сам Swiper */
+  setupEffectDrag() {
+    const { swiper, effect } = this;
+    const count = swiper.slides.length;
+
+    swiper.on('sliderMove', () => {
+      const diff = swiper.touches.diff;
+      if (!diff) return;
+      // rewind: с последнего слайда драг ведёт на первый и наоборот
+      const target = (swiper.realIndex + (diff < 0 ? 1 : -1) + count) % count;
+      effect.dragTo(target, Math.min(Math.abs(diff) / swiper.width, 1));
+    });
+
+    // touchEnd приходит до slideChange: если Swiper перелистнул, transitionTo уже подхватил драг.
+    // Если нет — на следующем кадре драг ещё висит, возвращаем картинку назад.
+    swiper.on('touchEnd', () => {
+      requestAnimationFrame(() => {
+        if (effect.drag) effect.cancelDrag();
+      });
+    });
   }
 
   destroy() {
     this.abort?.abort();
+    this.effect?.destroy();
+    this.effect = null;
     this.swiper?.destroy(true, true);
     this.swiper = null;
   }
@@ -121,6 +186,7 @@ class BannerSlider {
       rewind: true,
       keyboard: { enabled: true, onlyInViewport: true },
       touchEventsTarget: 'container',
+      grabCursor: true,
       autoplay: this.autoplayOn
         ? {
             delay,
@@ -161,6 +227,7 @@ class BannerSlider {
         if (index === -1) return;
         this.swiper.autoplay?.stop();
         this.swiper.slideTo(index, 0);
+        this.effect?.jumpTo(index);
       },
       { signal }
     );

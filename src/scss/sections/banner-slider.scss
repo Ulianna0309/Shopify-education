@@ -7,8 +7,56 @@
 @use "../core/functions" as *;
 @use "../core/media-queries-var" as *;
 
+.banner--slider {
+  &::after,
+  .banner__media::after,
+  .banner__content {
+    pointer-events: none;
+  }
+
+  // Свайп работает и по тексту (на мобильном плашка занимает почти весь баннер),
+  // нажимаются только ссылки и кнопки
+  .banner__box {
+    pointer-events: none;
+
+    :is(a, button, input, select, textarea, [tabindex]) {
+      pointer-events: auto;
+    }
+  }
+
+  &::after {
+    opacity: var(--banner-overlay-opacity, 0);
+  }
+
+  &--adapt {
+    &::before,
+    .banner__media::before {
+      padding-bottom: var(--banner-ratio-percent);
+      content: "";
+      display: block;
+    }
+  }
+}
+
+.banner-slider {
+  isolation: isolate;
+}
+
 .banner-slider__image {
-    @include of-cover;
+  @include of-cover;
+}
+
+.banner-slider__canvas {
+  @include of-cover;
+  inset: 0;
+  z-index: 2;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+
+  [data-effect-ready] > & {
+    opacity: 1;
+  }
 }
 
 .banner-slider__controls {
@@ -80,30 +128,5 @@
 
   &.is-active::after {
     background-color: var(--color-white);
-  }
-}
-
-@mixin ratio-spacer {
-  padding-bottom: var(--banner-ratio-percent);
-  content: '';
-  display: block;
-}
-
-.banner {
-  &::after {
-    opacity: var(--banner-overlay-opacity, 0);
-  }
-
-  &--adapt {
-    &::before,
-    .banner__media::before {
-      @include ratio-spacer;
-    }
-
-    &:not(.banner--mobile-bottom) .banner__content::before {
-      @include media('<750px') {
-        @include ratio-spacer;
-      }
-    }
   }
 }

@@ -1,29 +1,33 @@
 {{ 'section-image-banner.css' | asset_url | stylesheet_tag }}
 
-{%- liquid
-  # Слайдер: если в секции есть блоки «Слайд», вместо картинок из настроек показываем их по очереди
-  assign slides = section.blocks | where: 'type', 'slide'
-  assign use_slider = false
-  if slides.size > 0
-    assign use_slider = true
-  endif
+{%- if section.settings.image_height == 'adapt' and section.settings.image != blank -%}
+  {%- style -%}
+    @media screen and (max-width: 749px) {
+      #Banner-{{ section.id }}::before,
+      #Banner-{{ section.id }} .banner__media::before,
+      #Banner-{{ section.id }}:not(.banner--mobile-bottom) .banner__content::before {
+        padding-bottom: {{ 1 | divided_by: section.settings.image.aspect_ratio | times: 100 }}%;
+        content: '';
+        display: block;
+      }
+    }
 
-  assign ratio_image = section.settings.image
-  if use_slider
-    assign ratio_image = nil
-    for slide in slides
-      if slide.settings.image != blank
-        assign ratio_image = slide.settings.image
-        break
-      endif
-    endfor
-  endif
--%}
-
-{%- if use_slider -%}
-  {{ 'section-banner-slider.css' | asset_url | stylesheet_tag: preload: true }}
-  <script src="{{ 'banner-slider.js' | asset_url }}" type="module"></script>
+    @media screen and (min-width: 750px) {
+      #Banner-{{ section.id }}::before,
+      #Banner-{{ section.id }} .banner__media::before {
+        padding-bottom: {{ 1 | divided_by: section.settings.image.aspect_ratio | times: 100 }}%;
+        content: '';
+        display: block;
+      }
+    }
+  {%- endstyle -%}
 {%- endif -%}
+
+{%- style -%}
+  #Banner-{{ section.id }}::after {
+    opacity: {{ section.settings.image_overlay_opacity | divided_by: 100.0 }};
+  }
+{%- endstyle -%}
 
 {%- liquid
   assign full_width = '100vw'
@@ -49,64 +53,8 @@
 
 <div
   id="Banner-{{ section.id }}"
-  data-banner
-  class="banner banner--content-align-{{ section.settings.desktop_content_alignment }} banner--content-align-mobile-{{ section.settings.mobile_content_alignment }} banner--{{ section.settings.image_height }}{% if use_slider == false and section.settings.stack_images_on_mobile and section.settings.image != blank and section.settings.image_2 != blank %} banner--stacked{% endif %}{% if section.settings.image_height == 'adapt' and ratio_image != blank %} banner--adapt{% endif %}{% if use_slider %} banner--slider{% endif %}{% if section.settings.show_text_below %} banner--mobile-bottom{%- endif -%}{% if section.settings.show_text_box == false %} banner--desktop-transparent{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
-  style="--banner-overlay-opacity: {{ section.settings.image_overlay_opacity | divided_by: 100.0 }};{% if section.settings.image_height == 'adapt' and ratio_image != blank %} --banner-ratio-percent: {{ 1 | divided_by: ratio_image.aspect_ratio | times: 100 }}%;{% endif %}"
+  class="banner banner--content-align-{{ section.settings.desktop_content_alignment }} banner--content-align-mobile-{{ section.settings.mobile_content_alignment }} banner--{{ section.settings.image_height }}{% if section.settings.stack_images_on_mobile and section.settings.image != blank and section.settings.image_2 != blank %} banner--stacked{% endif %}{% if section.settings.image_height == 'adapt' and section.settings.image != blank %} banner--adapt{% endif %}{% if section.settings.show_text_below %} banner--mobile-bottom{%- endif -%}{% if section.settings.show_text_box == false %} banner--desktop-transparent{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
 >
-  {%- if use_slider -%}
-    <div
-      data-banner-slider
-      class="banner__media media banner-slider{% if section.settings.image_behavior == 'ambient' %} banner-slider--ambient{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
-      data-autoplay="{{ section.settings.slider_autoplay }}"
-      data-delay="{{ section.settings.slider_speed | times: 1000 }}"
-      data-transition-speed="1000"
-      data-block-ids="{{ slides | map: 'id' | join: ',' }}"
-      data-label-prev="{{ 'sections.slideshow.previous_slideshow' | t | escape }}"
-      data-label-next="{{ 'sections.slideshow.next_slideshow' | t | escape }}"
-      data-label-slide="{{ 'sections.slideshow.load_slide' | t | escape }}"
-      data-label-of="{{ 'general.slider.of' | t | escape }}"
-    >
-      <div
-        class="swiper"
-        data-banner-slider-container
-        role="region"
-        aria-roledescription="{{ 'sections.slideshow.carousel' | t }}"
-        aria-label="{{ section.settings.slider_accessibility_info | escape }}"
-      >
-        <div class="swiper-wrapper">
-          {%- for slide in slides -%}
-            {%- liquid
-              assign slide_loading = 'lazy'
-              assign slide_priority = 'auto'
-              if forloop.first
-                assign slide_loading = 'eager'
-                assign slide_priority = fetch_priority
-              endif
-            -%}
-            <div class="swiper-slide banner-slider__slide" data-banner-slide>
-              {%- if slide.settings.image != blank -%}
-                {%- assign slide_height = slide.settings.image.width | divided_by: slide.settings.image.aspect_ratio -%}
-                {{
-                  slide.settings.image
-                  | image_url: width: 3840
-                  | image_tag:
-                    width: slide.settings.image.width,
-                    height: slide_height,
-                    sizes: full_width,
-                    widths: widths,
-                    loading: slide_loading,
-                    fetchpriority: slide_priority,
-                    class: 'banner-slider__image'
-                }}
-              {%- else -%}
-                {{ 'hero-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
-              {%- endif -%}
-            </div>
-          {%- endfor -%}
-        </div>
-      </div>
-    </div>
-  {%- else -%}
   {%- if section.settings.image != blank -%}
     <div class="banner__media media{% if section.settings.image == blank and section.settings.image_2 == blank %} placeholder{% endif %}{% if section.settings.image_2 != blank %} banner__media-half{% endif %}{% if section.settings.image_behavior != 'none' %} animate--{{ section.settings.image_behavior }}{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
       {%- liquid
@@ -167,7 +115,6 @@
       }}
     </div>
   {%- endif -%}
-  {%- endif -%}
   <div class="banner__content banner__content--{{ section.settings.desktop_content_position }} page-width{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
     <div class="banner__box content-container content-container--full-width-mobile color-{{ section.settings.color_scheme }} gradient">
       {%- for block in section.blocks -%}
@@ -217,27 +164,6 @@
       {%- endfor -%}
     </div>
   </div>
-  {%- if use_slider and slides.size > 1 -%}
-    <div class="banner-slider__controls" data-banner-slider-controls>
-      <button
-        type="button"
-        class="banner-slider__button banner-slider__button--prev"
-        data-banner-slider-prev
-        aria-label="{{ 'sections.slideshow.previous_slideshow' | t }}"
-      >
-        <span class="svg-wrapper">{{- 'icon-caret.svg' | inline_asset_content -}}</span>
-      </button>
-      <div class="banner-slider__dots" data-banner-slider-dots></div>
-      <button
-        type="button"
-        class="banner-slider__button banner-slider__button--next"
-        data-banner-slider-next
-        aria-label="{{ 'sections.slideshow.next_slideshow' | t }}"
-      >
-        <span class="svg-wrapper">{{- 'icon-caret.svg' | inline_asset_content -}}</span>
-      </button>
-    </div>
-  {%- endif -%}
 </div>
 
 {% schema %}
@@ -316,36 +242,6 @@
       ],
       "default": "none",
       "label": "t:sections.all.animation.image_behavior.label"
-    },
-    {
-      "type": "header",
-      "content": "Slider"
-    },
-    {
-      "type": "paragraph",
-      "content": "Add «Slide» blocks to turn the banner into a Swiper slider. The images above are ignored while slides exist. Of the image behaviors only Ambient movement works in the slider."
-    },
-    {
-      "type": "checkbox",
-      "id": "slider_autoplay",
-      "label": "Auto-rotate slides",
-      "default": true
-    },
-    {
-      "type": "range",
-      "id": "slider_speed",
-      "min": 3,
-      "max": 10,
-      "step": 1,
-      "unit": "s",
-      "label": "Change slides every",
-      "default": 5
-    },
-    {
-      "type": "text",
-      "id": "slider_accessibility_info",
-      "label": "Slider description for screen readers",
-      "default": "Banner slider"
     },
     {
       "type": "header",
@@ -465,18 +361,6 @@
     }
   ],
   "blocks": [
-    {
-      "type": "slide",
-      "name": "Slide",
-      "limit": 10,
-      "settings": [
-        {
-          "type": "image_picker",
-          "id": "image",
-          "label": "t:sections.image-banner.settings.image.label"
-        }
-      ]
-    },
     {
       "type": "heading",
       "name": "t:sections.image-banner.blocks.heading.name",

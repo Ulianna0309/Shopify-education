@@ -12,24 +12,6 @@
     "image_banner": {
       "type": "image-banner",
       "blocks": {
-        "slide_6ENRNb": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/theme_cover_image.jpg"
-          }
-        },
-        "slide_HN8f8n": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/pixies.webp"
-          }
-        },
-        "slide_Th7cH8": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/images.jpg"
-          }
-        },
         "heading": {
           "type": "heading",
           "settings": {
@@ -57,9 +39,6 @@
         }
       },
       "block_order": [
-        "slide_6ENRNb",
-        "slide_HN8f8n",
-        "slide_Th7cH8",
         "heading",
         "text_MHtxbM",
         "button"
@@ -68,9 +47,6 @@
         "image_overlay_opacity": 40,
         "image_height": "large",
         "image_behavior": "none",
-        "slider_autoplay": true,
-        "slider_speed": 5,
-        "slider_accessibility_info": "Banner slider",
         "desktop_content_position": "bottom-center",
         "desktop_content_alignment": "center",
         "show_text_box": false,
