@@ -9,6 +9,79 @@
  */
 {
   "sections": {
+    "image_banner_slider_czefkt": {
+      "type": "image-banner-slider",
+      "blocks": {
+        "slide_KVKdbe": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/theme_cover_image.jpg"
+          }
+        },
+        "slide_TMK7Xb": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/images.jpg"
+          }
+        },
+        "slide_pNqrwD": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/pixies.webp"
+          }
+        },
+        "heading_ViqTEP": {
+          "type": "heading",
+          "settings": {
+            "heading": "Image banner",
+            "heading_size": "h1"
+          }
+        },
+        "text_hAqdjW": {
+          "type": "text",
+          "settings": {
+            "text": "Give customers details about the banner image(s) or content on the template.",
+            "text_style": "body"
+          }
+        },
+        "buttons_RK9YzP": {
+          "type": "buttons",
+          "settings": {
+            "button_label_1": "Button label",
+            "button_link_1": "",
+            "button_style_secondary_1": false,
+            "button_label_2": "Button label",
+            "button_link_2": "",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": [
+        "slide_KVKdbe",
+        "slide_TMK7Xb",
+        "slide_pNqrwD",
+        "heading_ViqTEP",
+        "text_hAqdjW",
+        "buttons_RK9YzP"
+      ],
+      "name": "Image banner slider",
+      "settings": {
+        "image_overlay_opacity": 0,
+        "image_height": "medium",
+        "image_behavior": "none",
+        "slider_autoplay": true,
+        "slider_speed": 5,
+        "slider_effect": "distortion",
+        "slider_accessibility_info": "Banner slider",
+        "desktop_content_position": "middle-center",
+        "desktop_content_alignment": "center",
+        "show_text_box": true,
+        "color_scheme": "",
+        "stack_images_on_mobile": true,
+        "mobile_content_alignment": "center",
+        "show_text_below": true
+      }
+    },
     "image_banner": {
       "type": "image-banner",
       "blocks": {
@@ -86,6 +159,7 @@
     }
   },
   "order": [
+    "image_banner_slider_czefkt",
     "image_banner",
     "featured_collection"
   ]
