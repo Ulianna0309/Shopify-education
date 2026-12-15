@@ -1,0 +1,8 @@
+.card-information > .card__checkbox {
+  font-family: inherit;
+  font-style: inherit;
+  font-weight: inherit;
+  letter-spacing: calc(var(--font-heading-scale) * .06rem);
+  color: rgb(var(--color-foreground));
+  word-break: break-word;
+}

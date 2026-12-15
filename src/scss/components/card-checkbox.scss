@@ -1,0 +1,12 @@
+// → assets/component-card-checkbox.css — «Да/Нет» из метаполя custom.select в карточке товара
+
+// .card-information > * из component-card.css имеет ту же специфичность (0,1,0),
+// поэтому повышаем её до (0,2,0), чтобы не зависеть от порядка подключения файлов
+.card-information > .card__checkbox {
+  font-family: inherit;
+  font-style: inherit;
+  font-weight: inherit;
+  letter-spacing: calc(var(--font-heading-scale) * 0.06rem);
+  color: rgb(var(--color-foreground));
+  word-break: break-word;
+}
