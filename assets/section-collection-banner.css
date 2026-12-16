@@ -1,0 +1,15 @@
+.collection-hero__meta {
+  margin: 2rem 0;
+}
+
+.collection-hero__meta-image {
+  border-radius: var(--media-radius, 0);
+  max-width: 60rem;
+  overflow: hidden;
+}
+
+.collection-hero__meta-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+}

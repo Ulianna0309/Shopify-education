@@ -13,11 +13,21 @@
 <div class="collection-hero{% if section.settings.show_collection_image and collection.image %} collection-hero--with-image{% endif %} color-{{ section.settings.color_scheme }} gradient">
   <div class="collection-hero__inner page-width {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
     <div class="collection-hero__text-wrapper">
-      {%- assign meta_image = collection.metafields.custom.new.value -%}
-      {%- if meta_image != blank -%}
+      {%- comment -%}
+        Метаполе коллекции custom.new (тип «Файл»).
+        Картинка (jpg/png/webp) → адаптивный image_tag; другой файл (svg и т.п.) → его превью или прямая ссылка.
+      {%- endcomment -%}
+      {%- assign meta_file = collection.metafields.custom.new.value -%}
+      {%- if meta_file != blank -%}
         <div class="collection-hero__meta">
           <div class="collection-hero__meta-image">
-            {{ meta_image | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '400, 800, 1200', sizes: '(min-width: 750px) 50vw, 100vw', alt: collection.title }}
+            {%- if meta_file.media_type == 'image' -%}
+              {{ meta_file | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '400, 800, 1200', sizes: '(min-width: 750px) 50vw, 100vw', alt: collection.title }}
+            {%- elsif meta_file.preview_image -%}
+              {{ meta_file.preview_image | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '400, 800, 1200', sizes: '(min-width: 750px) 50vw, 100vw', alt: collection.title }}
+            {%- elsif meta_file.url -%}
+              <img src="{{ meta_file.url }}" alt="{{ collection.title | escape }}" loading="lazy">
+            {%- endif -%}
           </div>
         </div>
       {%- endif -%}
