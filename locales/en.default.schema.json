@@ -1255,7 +1255,7 @@
           "label": "Stack images"
         },
         "show_text_below": {
-          "label": "Container"
+          "label": "Show text below image on mobile"
         }
       },
       "blocks": {
