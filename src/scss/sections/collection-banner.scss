@@ -1,16 +1,15 @@
 // → assets/section-collection-banner.css — картинка из метаполя коллекции (custom.new) в баннере
 .collection-hero__meta {
-  margin: 2rem 0;
+  margin: 4rem 0;
 }
 
 .collection-hero__meta-image {
-  max-width: 60rem;
-  overflow: hidden;
   border-radius: var(--media-radius, 0);
+  overflow: hidden;
 
   img {
     display: block;
     width: 100%;
-    height: auto;
+    height: 100%;
   }
 }
